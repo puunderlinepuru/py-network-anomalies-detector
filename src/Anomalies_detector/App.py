@@ -18,10 +18,11 @@ if __name__ == "__main__":
             console.print("[red]No existing data found. Please run \n   1.CSV generator.py \n   2.CSV formatter \nfirst.")
             exit()
     
-    print("[1] - Learn")
-    print("[2] - Use Model")
-    print("[3] - Calculate Shannon entropy")
-    choice = input("Press Enter to exit")
+    choice = console.input("[magenta]Existing but unformatted capture found. Which steps would you like to run? \n" +
+                          "[1] - Learn \n" +
+                          "[2] - Use Model \n" +
+                          "[3] - Calculate Shannon entropy \n" + 
+                          "Press Enter to exit \n - ")
     while choice != "":
         if choice == "1":
             MLM.learn(data)
@@ -30,6 +31,8 @@ if __name__ == "__main__":
         elif choice == "3":
             Shannon_entropy.calculate_shannon_entropy(data)
             
-        print("[1] - Learn")
-        print("[2] - Use Model")
-        choice = input("Press Enter to exit")
+        choice = console.input("[magenta]Existing but unformatted capture found. Which steps would you like to run? \n" +
+                          "[1] - Learn \n" +
+                          "[2] - Use Model \n" +
+                          "[3] - Calculate Shannon entropy \n" + 
+                          "Press Enter to exit \n - ")

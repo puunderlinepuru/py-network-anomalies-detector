@@ -45,8 +45,8 @@ def calculate_shannon_entropy(data):
     
     if choice == "1":
         existing_shannon_entropy_values = read_yml("shannon_entropy.yml").get("shannon_entropy_values", {})
-        print("Existing Shannon entropy values: ", existing_shannon_entropy_values)
-        print("type: ", type(existing_shannon_entropy_values))
+        # print("Existing Shannon entropy values: ", existing_shannon_entropy_values)
+        # print("type: ", type(existing_shannon_entropy_values))
         if compare_dicts(shannon_entropy_values, existing_shannon_entropy_values):
             console.print("The Shannon entropy values are the same as the existing ones.")
         save_shannon_entropy_bool = input("Do you want to save(update) the Shannon entropy values? (Y/n)" )
@@ -63,7 +63,12 @@ def compare_dicts(dict1, dict2):
         return False
     for i in range(len(dict1)):
         key1 = list(dict1.keys())[i]
+        comparing = f"Comparing '{key1}' {dict2[key1]} -> {dict1[key1]}."
         if dict1[key1] != dict2[key1]:
-            console.print(f"[red] Mismatch: '{key1}' {dict1[key1]}[current] vs {dict2[key1]} [existing]")
-            return False
-    return True
+            comparing += "[red] Mismatch"
+        console.print(comparing)
+            
+    if dict1 == dict2:
+        return True
+    else:
+        return False

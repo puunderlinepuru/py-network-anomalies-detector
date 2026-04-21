@@ -1,6 +1,4 @@
 import pickle
-from pydoc import text
-from xml.parsers.expat import model
 
 import pandas as pd
 from sklearn.ensemble import IsolationForest
@@ -81,8 +79,12 @@ def learn(data):
     print("Percentage of outliers:", 100 * sum(outliers == -1) / len(data))
     print("outliers_values: ", outliers_values)
     print("outliers: \n", data[outliers == -1], type(data[outliers == -1]))
-    axs[0][0].hist(data[column], bins='auto', edgecolor='black')
+    axs[0][0].hist(data[column], bins='auto', edgecolor='black', histtype=u'step')
+    for anomaly in outliers_values:
+        axs[0][0].axvline(x=anomaly, color='r', linestyle='--')
     axs[0][0].set_title(column)
+    axs[0][0].set_xlabel('Value')
+    axs[0][0].set_ylabel('Frequency')
     
     # tos
     print('\n[TOS]')
@@ -96,8 +98,12 @@ def learn(data):
     print("Percentage of outliers:", 100 * sum(outliers == -1) / len(data))
     print("outliers_values: ", outliers_values)
     print("outliers: \n", data[outliers == -1], type(data[outliers == -1]))
-    axs[0][1].hist(data[column], bins='auto', edgecolor='black')
+    axs[0][1].hist(data[column], bins='auto', edgecolor='black', histtype=u'step')
+    for anomaly in outliers_values:
+        axs[0][1].axvline(x=anomaly, color='r', linestyle='--')
     axs[0][1].set_title(column)
+    axs[0][1].set_xlabel('Value')
+    axs[0][1].set_ylabel('Frequency')
     
     # id
     print('\n[ID]')
@@ -111,8 +117,12 @@ def learn(data):
     print("Percentage of outliers:", 100 * sum(outliers == -1) / len(data))
     print("outliers_values: ", outliers_values)
     print("outliers: \n", data[outliers == -1], type(data[outliers == -1]))
-    axs[1][0].hist(data[column], bins='auto', edgecolor='black')
+    axs[1][0].hist(data[column], bins='auto', edgecolor='black', histtype=u'step')
+    for anomaly in outliers_values:
+        axs[1][0].axvline(x=anomaly, color='r', linestyle='--')
     axs[1][0].set_title(column)
+    axs[1][0].set_xlabel('Value')
+    axs[1][0].set_ylabel('Frequency')
     
     plt.tight_layout()
     plt.show()    

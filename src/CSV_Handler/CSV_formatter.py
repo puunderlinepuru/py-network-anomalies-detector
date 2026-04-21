@@ -42,5 +42,3 @@ def format_csv(capture_frame):
     print(located_dst)
 
     capture_frame.to_csv("./generated/formatted_capture.csv", index=False)
-
-
